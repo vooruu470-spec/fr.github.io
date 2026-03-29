@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat untuk Salwa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5efe8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Amplop */
+        .envelope-wrapper {
+            cursor: pointer;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .envelope {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #e8ddd0;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .envelope:hover {
+            transform: scale(1.02);
+        }
+
+        .envelope-top {
+            background: #d9cdbc;
+            height: 60px;
+            position: relative;
+            border-bottom: 2px solid #c9bbaa;
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-top: 100px solid #e8ddd0;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
+
+        .envelope-body {
+            padding: 40px 20px;
+            background: #f2ece4;
+        }
+
+        .envelope-body i {
+            font-size: 3rem;
+            color: #b8a99a;
+            margin-bottom: 10px;
+        }
+
+        .envelope-body p {
+            color: #8b7a6b;
+            font-size: 0.9rem;
+        }
+
+        .click-text {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #b8a99a;
+            letter-spacing: 1px;
+        }
+
+        /* Kertas Surat */
+        .letter-paper {
+            background: #fffef7;
+            border-radius: 8px;
+            padding: 32px 28px;
+            margin: 0 auto 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: left;
+            border: 1px solid #f0e4dc;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .letter-paper.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-paper h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #6b4c4c;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .letter-paper p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #4a3b3b;
+            margin-bottom: 24px;
+        }
+
+        .letter-paper .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            text-align: right;
+            color: #8b6b6b;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Pilihan */
+        .options {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            background: transparent;
+            border: 1px solid #d4c5b8;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #6b4c4c;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .option-btn:hover {
+            background: #fef5ef;
+            border-color: #c8b2a2;
+        }
+
+        .option-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Pesan balasan */
+        .response-message {
+            margin-top: 24px;
+            padding: 16px;
+            background: #fefaf7;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            color: #6b4c4c;
+            border: 1px solid #f0e4dc;
+            display: none;
+        }
+
+        .response-message.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .wa-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #b8a99a;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        .wa-link i {
+            margin-right: 6px;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: #cbbeb2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Amplop -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope">
+                <div class="envelope-top">
+                    <div class="envelope-flap"></div>
+                </div>
+                <div class="envelope-body">
+                    <i class="fas fa-envelope"></i>
+                    <p>Untuk Salwa</p>
+                </div>
+            </div>
+            <div class="click-text">✨ klik untuk membuka ✨</div>
+        </div>
+
+        <!-- Kertas Surat (awal tersembunyi) -->
+        <div class="letter-paper" id="letterPaper">
+            <h2>Surat untuk Salwa Alya Firjannah</h2>
+            <p>
+                Aku ngerti kalau sekarang perasaan kamu udah nggak sama, dan mungkin aku adalah alasan kenapa semuanya berubah. Tapi dari semua hal yang hancur, satu yang masih utuh di aku cuma rasa sayang ini ke kamu.
+            </p>
+            <p>
+                Aku nggak berharap keajaiban terjadi dalam semalam, aku cuma pengen ada kesempatan buat kita sama-sama memperbaiki diri, saling nemenin dalam prosesnya, saling nguatin, dan pelan-pelan nyembuhin apa yang pernah rusak.
+            </p>
+            <p>
+                Karena kalau harus jujur, aku masih berharap orang yang pernah jadi rumah buat aku ini, suatu hari bisa nerima aku lagi, dan jatuh hati lagi dengan versi terbaik dari kita.
+            </p>
+            <div class="signature">— Dari aku yang masih percaya</div>
+
+            <!-- Pilihan -->
+            <div class="options">
+                <button class="option-btn" onclick="sendAnswer('iya')">💫 Iya, aku mau</button>
+                <button class="option-btn" onclick="sendAnswer('maaf')">🍃 Maaf, belum bisa</button>
+            </div>
+        </div>
+
+        <!-- Pesan setelah jawaban -->
+        <div id="responseMessage" class="response-message"></div>
+
+        <footer>surat ini hanya untukmu</footer>
+    </div>
+
+    <script>
+        const WA_NUMBER = '6285855557724';
+        let hasResponded = false;
+
+        // Buka amplop saat diklik
+        document.getElementById('envelopeWrapper').addEventListener('click', function() {
+            const envelope = document.getElementById('envelope');
+            const letter = document.getElementById('letterPaper');
+            
+            // Sembunyikan amplop dengan animasi
+            envelope.style.transition = 'opacity 0.3s';
+            envelope.style.opacity = '0';
+            
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                letter.classList.add('show');
+            }, 300);
+        });
+
+        function sendAnswer(answer) {
+            if (hasResponded) return;
+            hasResponded = true;
+
+            let message = '';
+            let responseText = '';
+
+            if (answer === 'iya') {
+                message = `💌 Halo Salwa, aku sudah baca suratmu. Aku mau kita berjuang bareng lagi.`;
+                responseText = `💫 Terima kasih. Aku akan tunggu langkah kita selanjutnya.`;
+            } else {
+                message = `💌 Halo Salwa, aku sudah baca suratmu. Maaf, aku belum bisa. Tapi hargai perasaanmu.`;
+                responseText = `🍃 Tidak apa-apa. Aku menghargai kejujuranmu. Semoga kamu baik-baik saja aku selalu menunggu kamu.`;
+            }
+
+            // Tampilkan pesan balasan di web
+            const responseDiv = document.getElementById('responseMessage');
+            responseDiv.innerHTML = `
+                <p>${responseText}</p>
+                <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}" class="wa-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Kirim jawaban via WhatsApp
+                </a>
+            `;
+            responseDiv.classList.add('show');
+
+            // Nonaktifkan tombol
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('disabled');
+            });
+        }
+    </script>
+</body>
+</html>
